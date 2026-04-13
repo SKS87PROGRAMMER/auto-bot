@@ -1,9 +1,14 @@
 const express = require("express");
-const cors = require("cors"); // 👈 добавили
-
 const app = express();
 
-app.use(cors()); // 👈 ЭТО КЛЮЧЕВОЕ
+// ✅ CORS без установки пакетов
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Headers", "Content-Type");
+  res.header("Access-Control-Allow-Methods", "GET, POST");
+  next();
+});
+
 app.use(express.json());
 
 app.post("/chat", (req, res) => {
