@@ -1,6 +1,9 @@
 const express = require("express");
+const cors = require("cors"); // 👈 добавили
+
 const app = express();
 
+app.use(cors()); // 👈 ЭТО КЛЮЧЕВОЕ
 app.use(express.json());
 
 app.post("/chat", (req, res) => {
